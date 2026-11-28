@@ -20,10 +20,10 @@ export const nav = {
   // Footer link groups, e.g. { title: 'Elsewhere', links: [{ label: 'Now', href: '/now' }] }
   footer: [] as { title: string; links: { label: string; href: string }[] }[],
   social: [
-    { label: 'GitHub', href: 'https://github.com/ananya-chaudhuri', icon: 'lucide:github' },
+    // { label: 'GitHub', href: 'https://github.com/ananya-chaudhuri', icon: 'lucide:github' },
     {
       label: 'LinkedIn',
-      href: 'https://www.linkedin.com/in/ananya-chaudhuri',
+      href: 'https://in.linkedin.com/in/ananya-chaudhuri-b0996017a',
       icon: 'lucide:linkedin',
     },
     // { label: 'Email', href: 'mailto:you@example.com', icon: 'lucide:mail' },
