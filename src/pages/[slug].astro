@@ -1,0 +1,19 @@
+---
+// Standalone pages from src/content/pages/<slug>.md, served at /<slug>/.
+import { getCollection, render } from 'astro:content';
+import katexCss from 'katex/dist/katex.min.css?url';
+import PageLayout from '../layouts/PageLayout.astro';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  return pages.map((page) => ({ params: { slug: page.id }, props: { page } }));
+}
+
+const { page } = Astro.props;
+const { Content, remarkPluginFrontmatter } = await render(page);
+---
+
+<PageLayout title={page.data.title} description={page.data.description}>
+  {remarkPluginFrontmatter?.hasMath && <link slot="head" rel="stylesheet" href={katexCss} />}
+  <Content />
+</PageLayout>

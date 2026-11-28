@@ -1,0 +1,43 @@
+---
+// Home. All copy comes from src/content/home.md — edit that file, not this one.
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import Newsletter from '../components/sections/Newsletter.astro';
+import RecentPosts from '../components/sections/RecentPosts.astro';
+import { useT } from '../i18n/t';
+import { getPosts } from '../utils/posts';
+import { forms } from '../config';
+
+const t = useT(Astro.currentLocale);
+
+const home = await getEntry('home', 'home');
+if (!home) throw new Error('Missing src/content/home.md');
+const { eyebrow, title, lede, links, recentPosts, newsletter } = home.data;
+const { Content } = await render(home);
+const hasBody = Boolean(home.body?.trim());
+
+const recent = (await getPosts()).slice(0, recentPosts.count);
+---
+
+<BaseLayout>
+  <Hero eyebrow={eyebrow} title={title} lede={lede} actions={links} />
+  {hasBody && (
+    <section class="mx-auto max-w-5xl px-4 pb-8">
+      <div class="prose max-w-prose">
+        <Content />
+      </div>
+    </section>
+  )}
+  {recentPosts.count > 0 && recent.length > 0 && (
+    <RecentPosts
+      title={recentPosts.title}
+      posts={recent}
+      moreLabel={t.allPosts}
+      moreHref="/blog/"
+    />
+  )}
+  {newsletter.show && (
+    <Newsletter title={newsletter.title} body={newsletter.body} action={forms.newsletter.action} />
+  )}
+</BaseLayout>
